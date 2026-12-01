@@ -31,35 +31,35 @@ export function cameraSteps(device: CameraDevice): string[] {
   switch (device) {
     case "android-chrome": return [
       "In Chrome, tap ⋮ → Settings → Site settings → Camera.",
-      "Allow sites to ask for the camera. If this MKSS site is listed under Blocked, tap it and choose Allow.",
+      "Allow sites to ask for the camera. If this PCGSS site is listed under Blocked, tap it and choose Allow.",
       "If still blocked: open phone Settings → Apps → Chrome → Permissions → Camera → Allow while using the app. Turn on the phone’s Camera access privacy switch if it is off.",
-      "Return to MKSS and tap Try camera again. Choose Allow if asked.",
+      "Return to PCGSS and tap Try camera again. Choose Allow if asked.",
     ];
     case "iphone-safari": return [
       "In Safari, tap the page menu beside the address (aA on some versions), then More / Website Settings.",
-      "For this MKSS website, change Camera to Allow or Ask.",
+      "For this PCGSS website, change Camera to Allow or Ask.",
       "If needed, open iPhone Settings → Apps → Safari → Camera (or Settings → Safari on older versions) and choose Ask or Allow. Check Screen Time restrictions if Camera is unavailable.",
-      "Return to MKSS and tap Try camera again. Choose Allow if asked.",
+      "Return to PCGSS and tap Try camera again. Choose Allow if asked.",
     ];
     case "iphone-chrome": return [
-      "In Chrome, tap the camera icon beside the address, if shown, and turn camera permission on for this MKSS site.",
+      "In Chrome, tap the camera icon beside the address, if shown, and turn camera permission on for this PCGSS site.",
       "Open iPhone Settings → Apps → Chrome → Camera and turn it on (or Settings → Chrome on older versions).",
-      "Return to MKSS and tap Try camera again. Choose Allow if asked.",
+      "Return to PCGSS and tap Try camera again. Choose Allow if asked.",
     ];
     case "android-other": return [
-      "Open your browser’s site settings or permissions for this MKSS website and allow Camera. Menu names vary by browser.",
+      "Open your browser’s site settings or permissions for this PCGSS website and allow Camera. Menu names vary by browser.",
       "Open phone Settings → Apps → your browser → Permissions → Camera → Allow while using the app. Check the phone’s Camera access privacy switch too.",
-      "Return and tap Try camera again. If camera settings are unavailable, open MKSS in Chrome instead.",
+      "Return and tap Try camera again. If camera settings are unavailable, open PCGSS in Chrome instead.",
     ];
     case "iphone-other": return [
-      "Open MKSS directly in Safari or Chrome, rather than inside a messaging or social app.",
+      "Open PCGSS directly in Safari or Chrome, rather than inside a messaging or social app.",
       "For your browser, open iPhone Settings → Apps → the browser → Camera and allow access, if listed. In Safari, use the page menu → Website Settings → Camera → Allow.",
       "Return and tap Try camera again. Choose Allow if asked.",
     ];
     default: return [
-      "Open the site permissions menu beside the MKSS address and change Camera to Allow or Ask.",
+      "Open the site permissions menu beside the PCGSS address and change Camera to Allow or Ask.",
       "In your device’s privacy settings, allow camera access for your browser. Close other apps using the camera.",
-      "Return to MKSS and tap Try camera again. Choose Allow if asked.",
+      "Return to PCGSS and tap Try camera again. Choose Allow if asked.",
     ];
   }
 }

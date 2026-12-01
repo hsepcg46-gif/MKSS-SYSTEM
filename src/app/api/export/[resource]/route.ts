@@ -63,7 +63,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ resourc
       if ((data?.length || 0) < pageSize) break;
     }
     if (rows.length >= maxRows) throw new ApiError(413, "Export exceeds 50,000 records. Choose a shorter date range.");
-    const filename = selected === "visits" ? `mkss-visits-${from || "all"}-to-${to || "all"}.csv` : `mkss-${selected}.csv`;
+    const filename = selected === "visits" ? `pcgss-visits-${from || "all"}-to-${to || "all"}.csv` : `pcgss-${selected}.csv`;
     return new NextResponse(document(selected, rows), {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",

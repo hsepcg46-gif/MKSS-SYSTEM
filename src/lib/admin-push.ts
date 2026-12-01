@@ -41,7 +41,7 @@ export async function sendTestPush(adminId: string, endpoint: string) {
     .select("id,admin_id,endpoint,p256dh,auth").eq("admin_id", adminId).eq("endpoint", endpoint).maybeSingle();
   if (error || !subscription) throw new Error("This phone is not registered for admin notifications");
   await webpush.sendNotification(destination(subscription), JSON.stringify({
-    title: "MKSS phone alerts are working",
+    title: "PCGSS phone alerts are working",
     body: "You will receive a notification when a driver requests approval.",
     url: "/?section=registrations",
   }), { TTL: 60, urgency: "high", timeout: 8000 });
@@ -81,7 +81,7 @@ export async function processApprovalPush() {
     }
     try {
       await webpush.sendNotification(destination(subscription), JSON.stringify({
-        title: "New driver approval · MKSS",
+        title: "New driver approval · PCGSS",
         body: "A driver has requested access. Tap to review the registration.",
         url: "/?section=registrations",
         requestId: delivery.request_id,

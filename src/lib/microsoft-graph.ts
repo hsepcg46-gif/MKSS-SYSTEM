@@ -22,7 +22,7 @@ export function microsoftSetup(currentOrigin?: string) {
     try {
       const url = new URL(appUrl);
       if (!["http:", "https:"].includes(url.protocol) || url.pathname !== "/" || url.search || url.hash) issues.push("APP_URL must be the application origin");
-      if (currentOrigin && url.origin !== currentOrigin) issues.push("APP_URL must match the address used to open MKSS SYSTEM");
+      if (currentOrigin && url.origin !== currentOrigin) issues.push("APP_URL must match the address used to open PCGSS");
     } catch { issues.push("APP_URL must be a valid URL"); }
   }
   return { ready: missing.length === 0 && issues.length === 0, missing, issues };
@@ -159,7 +159,7 @@ export async function validateDestination(token: string, workbook: Workbook, des
   if (destination.kind === "worksheet") {
     const range = await graph(token, `${root}/worksheets/${encodeURIComponent(destination.id)}/range(address='A1:H1')`);
     const firstRow = Array.isArray(range.values?.[0]) ? range.values[0].map(String) : [];
-    if (firstRow.some((value: string) => value && value !== "null") && !mkssHeaders.every((header, index) => firstRow[index] === header)) throw new Error("Choose an empty worksheet or one already headed with MKSS columns");
+    if (firstRow.some((value: string) => value && value !== "null") && !mkssHeaders.every((header, index) => firstRow[index] === header)) throw new Error("Choose an empty worksheet or one already headed with PCGSS columns");
   } else {
     const range = await graph(token, `${root}/tables/${encodeURIComponent(destination.id)}/headerRowRange`);
     const headers = Array.isArray(range.values?.[0]) ? range.values[0].map(String) : [];

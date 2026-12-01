@@ -39,7 +39,7 @@ export default function ReportsDashboard() {
   async function download() {
     if (!report) return;
     setExporting(true); setExportError("");
-    try { await downloadCsv(`visits?from=${report.date}&to=${report.date}`, `mkss-visits-${report.date}.csv`); }
+    try { await downloadCsv(`visits?from=${report.date}&to=${report.date}`, `pcgss-visits-${report.date}.csv`); }
     catch (cause) { setExportError(cause instanceof Error ? cause.message : String(cause)); }
     finally { setExporting(false); }
   }

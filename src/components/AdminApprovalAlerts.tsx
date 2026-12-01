@@ -80,7 +80,7 @@ export default function AdminApprovalAlerts({ onReview, onCountChange, refreshKe
     setPushBusy(true); setPushMessage("");
     try {
       const permission = await Notification.requestPermission();
-      if (permission !== "granted") throw new Error("Allow MKSS notifications in your phone or browser settings.");
+      if (permission !== "granted") throw new Error("Allow PCGSS notifications in your phone or browser settings.");
       const registration = await navigator.serviceWorker.ready;
       const subscription = await registration.pushManager.getSubscription() || await registration.pushManager.subscribe({
         userVisibleOnly: true, applicationServerKey: pushKeyBytes(pushKey).buffer as ArrayBuffer,
@@ -141,9 +141,9 @@ export default function AdminApprovalAlerts({ onReview, onCountChange, refreshKe
       </>}
       <div className="approval-push">
         <div className="approval-push-title"><Smartphone size={16}/><strong>Phone alerts</strong></div>
-        {pushEnabled ? <><p>Enabled on this device, even when MKSS is closed.</p><div className="approval-push-actions"><button type="button" disabled={pushBusy} onClick={testPush}>Send test</button><button type="button" disabled={pushBusy} onClick={disablePush}>Turn off</button></div></>
-          : isIos && !standalone ? <p>On iPhone, open MKSS in Safari, choose Share → Add to Home Screen, then open the MKSS icon and enable alerts.</p>
-          : !supportsPhonePush() ? <p>This browser cannot receive phone push alerts. Open MKSS in a supported phone browser or installed app.</p>
+        {pushEnabled ? <><p>Enabled on this device, even when PCGSS is closed.</p><div className="approval-push-actions"><button type="button" disabled={pushBusy} onClick={testPush}>Send test</button><button type="button" disabled={pushBusy} onClick={disablePush}>Turn off</button></div></>
+          : isIos && !standalone ? <p>On iPhone, open PCGSS in Safari, choose Share → Add to Home Screen, then open the PCGSS icon and enable alerts.</p>
+          : !supportsPhonePush() ? <p>This browser cannot receive phone push alerts. Open PCGSS in a supported phone browser or installed app.</p>
           : !pushKey ? <p>Phone alerts are not configured yet.</p>
           : <><p>Receive new driver approval requests on this phone while the app is closed.</p><button type="button" className="approval-enable" disabled={pushBusy} onClick={enablePush}>{pushBusy && <Loader2 className="spin" size={14}/>} Enable phone alerts</button></>}
         {pushMessage && <p role="status" className="approval-push-message">{pushMessage}</p>}

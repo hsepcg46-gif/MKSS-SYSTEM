@@ -15,6 +15,6 @@ export async function GET(req: NextRequest) {
       async pull(controller) { try { const next = await generator.next(); if (next.done) controller.close(); else controller.enqueue(next.value); } catch (error) { controller.error(error); } },
       async cancel() { await generator.return(undefined); },
     });
-    return new Response(stream, { headers: { "Content-Type": "application/zip", "Content-Disposition": `attachment; filename="MKSS_ARCHIVE_${id}.zip"`, "Cache-Control": "no-store" } });
+    return new Response(stream, { headers: { "Content-Type": "application/zip", "Content-Disposition": `attachment; filename="PCGSS_ARCHIVE_${id}.zip"`, "Cache-Control": "no-store" } });
   } catch (error) { return fail(error); }
 }

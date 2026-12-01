@@ -30,7 +30,7 @@ export default function ContractorHome({ actorInfo }: { actorInfo: Actor }) {
     catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }, [action, load, passId]);
-  return <div className="driver-shell"><header className="mobile-top"><strong>MKSS · CONTRACTOR</strong><button className="icon-button light-button" aria-label="Sign out" onClick={() => publicClient().auth.signOut()}><LogOut/></button></header>
+  return <div className="driver-shell"><header className="mobile-top"><strong>PCGSS · CONTRACTOR</strong><button className="icon-button light-button" aria-label="Sign out" onClick={() => publicClient().auth.signOut()}><LogOut/></button></header>
     <main className="driver-content"><span className="eyebrow">CONTRACTOR ATTENDANCE</span><h1>Hello, {actorInfo.name.split(" ")[0]}.</h1>
       {error && <div className="notice error">{error}</div>}
       {data ? <><p>{data.person.company_name} · {data.person.work_type}</p>
@@ -42,7 +42,7 @@ export default function ContractorHome({ actorInfo }: { actorInfo: Actor }) {
           <p>Submit the Google Form in the new tab, then return here.</p>
           <form onSubmit={confirmInduction}>
             <p>By tapping “I agree”, I confirm that I have completed the induction and agree to follow the site safety requirements.</p>
-            <p className="muted">This is your declaration. MKSS does not verify the Google Form response.</p>
+            <p className="muted">This is your declaration. PCGSS does not verify the Google Form response.</p>
             <button className="button primary full" disabled={busy}>{busy ? "Saving…" : "I agree — Continue to Pass ID"}</button>
           </form>
         </section> : <div className="location-card"><h2>{data.attendance?.time_out ? "Attendance completed today" : data.attendance ? "You are clocked in" : "Gate pass & time-in"}</h2>

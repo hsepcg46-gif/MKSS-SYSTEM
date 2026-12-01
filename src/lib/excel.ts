@@ -33,7 +33,7 @@ export async function syncOne(entityType:string,entityId:string,token:string,con
     const headerValues:Array<Array<unknown>>=Array.isArray(header.values)?header.values:[];
     const currentHeaders=headerValues[0]||[];
     const hasContent=currentHeaders.some(value=>value!==null&&value!==undefined&&value!=="");
-    if(hasContent&&!mkssHeaders.every((name,index)=>String(currentHeaders[index])===name)) throw new Error("Selected worksheet no longer has MKSS headers");
+    if(hasContent&&!mkssHeaders.every((name,index)=>String(currentHeaders[index])===name)) throw new Error("Selected worksheet no longer has PCGSS headers");
     if(!hasContent) await graph(token,`${sheet}/range(address='A1:H1')`,"PATCH",{values:[mkssHeaders]});
     let rowNumber=0;
     for(let start=2;start<=100002;start+=500) {
@@ -46,14 +46,14 @@ export async function syncOne(entityType:string,entityId:string,token:string,con
       if(empty>=0){rowNumber=start+empty;break;}
       if(values.length<500){rowNumber=start+values.length;break;}
     }
-    if(!rowNumber)throw new Error("Selected worksheet has reached the MKSS row limit");
+    if(!rowNumber)throw new Error("Selected worksheet has reached the PCGSS row limit");
     await graph(token,`${sheet}/range(address='A${rowNumber}:H${rowNumber}')`,"PATCH",{values:[row]});
     return;
   }
 
   const table=`${root}/tables/${encodeURIComponent(connection.selectedTargetId)}`;
   const header=await graph(token,`${table}/headerRowRange`);
-  if(!mkssHeaders.every((name,index)=>String(header.values?.[0]?.[index])===name)) throw new Error("Selected table no longer has MKSS columns");
+  if(!mkssHeaders.every((name,index)=>String(header.values?.[0]?.[index])===name)) throw new Error("Selected table no longer has PCGSS columns");
   let existingIndex:number|null=null;
   for(let skip=0;skip<100000;skip+=500) {
     const page=await graph(token,`${table}/rows?$top=500&$skip=${skip}`);

@@ -43,7 +43,7 @@ export default function ExceptionsPanel({ visits, now, refresh }: { visits: Exce
   }
 
   async function verifyExit(visit: ExceptionVisit) {
-    if (!window.confirm(`Have you confirmed that ${visit.lorries?.registration_number || visit.visit_code} physically left the site? MKSS will record when you verified it and keep the original timer time.`)) return;
+    if (!window.confirm(`Have you confirmed that ${visit.lorries?.registration_number || visit.visit_code} physically left the site? PCGSS will record when you verified it and keep the original timer time.`)) return;
     setBusy(true); setError(""); setMessage("");
     try {
       const result = await api<{ exit_verified_at: string }>("verify-exit", {

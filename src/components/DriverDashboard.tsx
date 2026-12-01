@@ -113,7 +113,7 @@ export default function DriverDashboard({ actorInfo }: { actorInfo: Actor }) {
   }, [activeVisitId, sendPosition, checkNow]);
 
   return <div className="driver-shell">
-    <header className="mobile-top"><div className="brand light"><div className="brand-symbol"><Truck size={23}/></div><div><strong>MKSS</strong><span>DRIVER</span></div></div><button className="icon-button light-button" onClick={() => publicClient().auth.signOut()} aria-label="Sign out"><LogOut size={21}/></button></header>
+    <header className="mobile-top"><div className="brand light"><div className="brand-symbol"><Truck size={23}/></div><div><strong>PCGSS</strong><span>DRIVER</span></div></div><button className="icon-button light-button" onClick={() => publicClient().auth.signOut()} aria-label="Sign out"><LogOut size={21}/></button></header>
     <main className="driver-content">
       <span className="eyebrow">YOUR DAILY CHECK-IN</span>
       <h1>Hello, {actorInfo.name.split(" ")[0]}.</h1>

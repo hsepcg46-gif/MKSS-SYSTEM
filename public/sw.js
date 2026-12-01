@@ -1,4 +1,4 @@
-const CACHE = "mkss-shell-v2";
+const CACHE = "pcgss-shell-v3";
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(["/", "/icon.svg", "/manifest.webmanifest"])));
@@ -8,7 +8,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(Promise.all([
     self.clients.claim(),
-    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("mkss-shell-") && key !== CACHE).map(key => caches.delete(key)))),
+    caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith("mkss-shell-") || key.startsWith("pcgss-shell-")) && key !== CACHE).map(key => caches.delete(key)))),
   ]));
 });
 
@@ -21,7 +21,7 @@ self.addEventListener("fetch", event => {
 self.addEventListener("push", event => {
   let payload = {};
   try { payload = event.data?.json() || {}; } catch { /* Show a generic alert for malformed payloads. */ }
-  event.waitUntil(self.registration.showNotification(payload.title || "MKSS approval needed", {
+  event.waitUntil(self.registration.showNotification(payload.title || "PCGSS approval needed", {
     body: payload.body || "A new driver registration needs review.",
     icon: "/icon.svg",
     badge: "/icon.svg",
